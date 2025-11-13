@@ -1,0 +1,63 @@
+/* 1. VARIABLES CSS (PALETA DE TU FIGMA) */
+:root {
+  --bg-light: #e6e0d1;     /* El fondo beige principal */
+  --text-dark: #3a352f;    /* El texto principal oscuro */
+  --text-light: #8c887d;   /* Texto secundario (como "who am i?") */
+  --accent-primary: #7b7fda; /* El azul/púrpura de los títulos */
+  --accent-secondary: #f7d708; /* El amarillo del borde de la foto */
+  --border-color: #c4bfb6;   /* El color de los bordes de cajas */
+  
+  --font-body: 'Arial', 'Helvetica', sans-serif; /* Puedes cambiar esto por una fuente más estilizada */
+  --font-heading: 'Consolas', 'Menlo', 'monospace'; /* Fuente para títulos */
+}
+
+/* 2. RESET Y ESTILOS GLOBALES */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* 3. ESTILOS DE TEXTO GLOBALES */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--accent-primary);
+  margin-bottom: 0.75em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5em; } /* /contacts */
+h2 { font-size: 2em; } /* #projects */
+h3 { font-size: 1.5em; }
+
+p {
+  margin-bottom: 1em;
+}
+
+a {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Clases de utilidad */
+.text-light {
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  font-size: 0.9em;
+}
+
+.simple-border {
+  border: 1px solid var(--border-color);
+  padding: 1em;
+}

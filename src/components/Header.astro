@@ -1,0 +1,54 @@
+---
+---
+<header class="main-header">
+  <a href="/" class="logo">
+    <span>@</span>Moi
+  </a>
+</header>
+
+<style>
+  .main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    font-weight: bold;
+  }
+  .logo span {
+    color: var(--accent-primary);
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+  
+  .main-nav a {
+    font-family: var(--font-heading);
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .main-nav a:hover {
+    color: var(--text-dark);
+  }
+
+  .lang-switcher {
+    font-family: var(--font-heading);
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  
+  /* Ocultar nav en móviles (deberás añadir un menú hamburguesa) */
+  @media (max-width: 768px) {
+    .main-nav {
+      display: none;
+    }
+  }
+</style>

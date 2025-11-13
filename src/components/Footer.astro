@@ -1,0 +1,78 @@
+---
+---
+<footer class="main-footer">
+  <div class="footer-left">
+    <span>Moises Casanova</span>
+    <a href="mailto:elias@elias-dev.nl">MoisesCasanova11@outlook.com</a>
+    <p>Web designer and back-end developer</p>
+  </div>
+  <div class="footer-right">
+    <span>Media</span>
+    <div class="media-links">
+      <a href="https://github.com/M0I0-0">GitHub</a>
+      <a href="mailto:MoisesCasanova11@outlook.com">Correo</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .main-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 0.9em;
+    color: var(--text-light);
+  }
+
+  .footer-left p {
+    font-size: 0.9em;
+    margin-bottom: 0;
+  }
+  .footer-left span,
+  .footer-right span {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+    font-weight: bold;
+    display: block;
+  }
+  
+  .footer-left a {
+    color: var(--text-light);
+  }
+
+  .footer-center {
+    text-align: center;
+    align-self: center;
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .media-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+  .media-links a {
+    color: var(--text-dark);
+    /* Aquí irían tus íconos SVG */
+  }
+
+  @media (max-width: 768px) {
+    .main-footer {
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-right {
+      text-align: center;
+    }
+    .media-links {
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,22 +1,89 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{title} | Portafolio</title>
+</head>
+<body>
+  <div class="main-container">
+    <Header />
+    <main class="content-wrapper">
+      <slot /> </main>
+    <Footer />
+  </div>
+
+  <div class="left-decorations">
+    <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="github-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">...</svg>
+    </a>
+    <div class="dotted-line"></div>
+  </div>
+</body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  .main-container {
+    max-width: 1100px;
+    margin: 0 auto; /* Centra el contenido */
+    padding: 0 2rem; /* Espacio en los lados */
+    position: relative; /* Para posicionar elementos decorativos */
+    width: 100%;
+  }
+
+  .content-wrapper {
+    padding-top: 4rem; /* Espacio para que no choque con el header */
+    padding-bottom: 4rem;
+    min-height: calc(100vh - 150px); /* Asegura que el footer baje */
+  }
+
+  /* --- Elementos Decorativos --- */
+  /* Estos son los elementos fijos que se ven en tu diseño */
+  
+  .left-decorations {
+    position: fixed; /* Fijo en la pantalla */
+    left: 2rem; /* Ajusta esta distancia */
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 150px; /* Misma altura del header en la página */
+    gap: 20px;
+  }
+  
+  .left-decorations .github-icon {
+    color: var(--text-dark);
+  }
+  
+  .left-decorations .dotted-line {
+    border-left: 2px dotted var(--border-color);
+    height: 100px; /* Ajusta la altura de la línea */
+  }
+
+  /* Puedes añadir .right-decorations de forma similar */
+
+  /* Ocultar decoraciones en pantallas pequeñas */
+  @media (max-width: 1200px) {
+    .left-decorations {
+      display: none;
+    }
+    .main-container {
+      padding: 0 1rem;
+    }
+  }
 </style>
