@@ -1,54 +1,263 @@
 ---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const pathname = Astro.url.pathname;
+
+// Helper to determine if a route is active
+const isActive = (path: string) => {
+  if (path.includes('#')) return false;
+  const normalizedPath = pathname.replace(/\/$/, '');
+  const normalizedTarget = path.replace(/\/$/, '');
+  return normalizedPath === normalizedTarget || (normalizedPath === '' && normalizedTarget === '');
+};
+
+// Calculate translation URL
+let targetUrl = '';
+if (lang === 'es') {
+  targetUrl = pathname === '/' ? '/en' : `/en${pathname}`;
+} else {
+  targetUrl = pathname === '/en' || pathname === '/en/' ? '/' : pathname.replace(/^\/en/, '');
+}
+// Clean up any double slashes
+targetUrl = targetUrl.replace(/\/+/g, '/');
+if (targetUrl === '') targetUrl = '/';
+
+const navItems = lang === 'es' ? [
+  { href: '/', label: 'Inicio' },
+  { href: '/projects', label: 'Proyectos' },
+  { href: '/skills', label: 'Habilidades' },
+  { href: '/#about', label: 'Sobre mí' },
+  { href: '/#contact', label: 'Contacto' },
+] : [
+  { href: '/en', label: 'Home' },
+  { href: '/en/projects', label: 'Projects' },
+  { href: '/en/skills', label: 'Skills' },
+  { href: '/en/#about', label: 'About' },
+  { href: '/en/#contact', label: 'Contact' },
+];
 ---
+
 <header class="main-header">
-  <a href="/" class="logo">
+  <a href={lang === 'es' ? '/' : '/en'} class="logo">
     <span>@</span>Moi
   </a>
+
+  <!-- Mobile Toggle Button -->
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <nav class="main-nav" id="main-nav">
+    {navItems.map((item) => (
+      <a 
+        href={item.href} 
+        class={isActive(item.href) ? 'active' : ''}
+      >
+        {item.label}
+      </a>
+    ))}
+    
+    <a href={targetUrl} class="lang-switcher">
+      {lang === 'es' ? 'EN' : 'ES'}
+    </a>
+  </nav>
 </header>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mainNav = document.getElementById('main-nav');
+  
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mainNav.classList.toggle('active');
+    });
+
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mainNav.classList.remove('active');
+      });
+    });
+  }
+</script>
 
 <style>
   .main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background-color: rgba(15, 19, 12, 0.75); /* Cristal esmerilado verde bosque */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(134, 146, 127, 0.08);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border-color);
+    padding: 0 4rem;
+    z-index: 1000;
+    transition: all 0.3s ease;
   }
 
   .logo {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
-    color: var(--text-dark);
-    font-weight: bold;
+    font-size: 1.35rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: transform 0.2s;
+  }
+  .logo:hover {
+    transform: scale(1.05);
   }
   .logo span {
-    color: var(--accent-primary);
+    color: var(--accent-gold);
   }
 
   .main-nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.75rem;
+    align-items: center;
   }
   
   .main-nav a {
     font-family: var(--font-heading);
-    color: var(--text-light);
-    font-weight: 600;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.88rem;
+    text-decoration: none;
+    padding: 6px 4px;
+    position: relative;
+    transition: color 0.25s ease;
   }
-  .main-nav a:hover {
-    color: var(--text-dark);
+
+  .main-nav a:hover, .main-nav a.active {
+    color: var(--text-primary);
+  }
+
+  /* Animación fina de barra de subrayado estilo Apple */
+  .main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--accent-gold);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .main-nav a:hover::after, .main-nav a.active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
   }
 
   .lang-switcher {
-    font-family: var(--font-heading);
-    color: var(--text-light);
+    border: 1px solid rgba(234, 229, 217, 0.15);
+    padding: 4px 12px;
+    border-radius: 980px; /* Estilo píldora */
+    background-color: transparent;
+    font-size: 0.78rem;
     font-weight: 600;
+    transition: all 0.25s ease;
   }
-  
-  /* Ocultar nav en móviles (deberás añadir un menú hamburguesa) */
+
+  .lang-switcher:hover {
+    background-color: rgba(234, 229, 217, 0.08);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold) !important;
+  }
+
+  /* Menú hamburguesa móvil */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+  }
+
+  .menu-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Animación hamburguesa */
+  .menu-toggle.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (max-width: 900px) {
+    .main-header {
+      padding: 0 2rem;
+    }
+  }
+
   @media (max-width: 768px) {
+    .menu-toggle {
+      display: flex;
+    }
+
     .main-nav {
       display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background-color: rgba(15, 19, 12, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(134, 146, 127, 0.08);
+      padding: 2rem;
+      gap: 1.5rem;
+      z-index: 100;
+    }
+
+    .main-nav.active {
+      display: flex;
+    }
+
+    .main-nav a {
+      width: 100%;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 1rem;
+    }
+
+    .main-nav a::after {
+      display: none; /* Eliminar subrayado en móvil */
+    }
+
+    .lang-switcher {
+      width: 100%;
+      max-width: 150px;
+      margin-top: 0.5rem;
+      text-align: center;
     }
   }
 </style>

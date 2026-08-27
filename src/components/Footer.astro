@@ -1,29 +1,35 @@
 ---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
 ---
 <footer class="main-footer">
   <div class="footer-left">
     <span>Moises Casanova</span>
-    <a href="mailto:elias@elias-dev.nl">MoisesCasanova11@outlook.com</a>
-    <p>Web designer and back-end developer</p>
+    <a href="mailto:MoisesCasanova11@outlook.com">MoisesCasanova11@outlook.com</a>
+    <p>{lang === 'es' ? 'Diseñador web y desarrollador back-end' : 'Web designer and back-end developer'}</p>
   </div>
   <div class="footer-right">
-    <span>Media</span>
+    <span>{lang === 'es' ? 'Redes' : 'Social'}</span>
     <div class="media-links">
-      <a href="https://github.com/M0I0-0">GitHub</a>
-      <a href="mailto:MoisesCasanova11@outlook.com">Correo</a>
+      <a href="https://github.com/M0I0-0" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:MoisesCasanova11@outlook.com">{lang === 'es' ? 'Correo' : 'Email'}</a>
     </div>
   </div>
 </footer>
 
 <style>
   .main-footer {
-    border-top: 1px solid var(--border-color);
+    border-top: 2px dashed var(--border-color);
     padding: 2rem 0;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     font-size: 0.9em;
     color: var(--text-light);
+    margin-top: 3rem;
   }
 
   .footer-left p {
@@ -42,11 +48,6 @@
     color: var(--text-light);
   }
 
-  .footer-center {
-    text-align: center;
-    align-self: center;
-  }
-
   .footer-right {
     text-align: right;
   }
@@ -58,7 +59,10 @@
   }
   .media-links a {
     color: var(--text-dark);
-    /* Aquí irían tus íconos SVG */
+    font-family: var(--font-heading);
+  }
+  .media-links a:hover {
+    color: var(--accent-primary);
   }
 
   @media (max-width: 768px) {

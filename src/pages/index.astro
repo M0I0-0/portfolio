@@ -1,633 +1,693 @@
 ---
 import Layout from '../layouts/Layout.astro';
-// (No necesitamos importar componentes, ya que todo está en esta página)
 ---
 
-<Layout title="Inicio">
-  
-  <section id="home" class="hero-section">
+<Layout title="Inicio" lang="es">
+  <!-- Hero Section -->
+  <section id="home" class="hero-section scroll-reveal">
     <div class="hero-text">
-      <h2>
-        Moises Casanova <br>
-        <span class="highlight-text">Diseñador Web</span> y 
-        <span class="highlight-text"> Desarollador back-end</span>
-      </h2>
-      <p class="text-light">
-        Creamos sitios web donde la tecnología se une a la creatividad.
+      <h1 class="hero-title">
+        Moises Casanova. <br />
+        <span class="gold-gradient">Diseño web y potencia backend.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Creamos experiencias digitales veloces, intuitivas y robustas. Donde la lógica del servidor se une a una estética impecable.
       </p>
-      <a href="#contacts" class="cta-button">Contact me !!</a>
-    </div>
-    <div class="hero-image">
-      <img src="/foto.jpg" alt="Moises Casanova" />
-      <div class="image-frame"></div>
-    </div>
-  </section>
-
-  <section class="status-banner simple-border">
-    <span class="status-dot"></span>
-    Actualmente trabajando en <strong>mi Portfolio</strong>
-  </section>
-
-  <section class="quote-section simple-border">
-    <span class="quote-mark">“</span>
-    <p>Si puedes Imaginarlo, puedes programarlo.</p>
-    <span class="quote-author">- Alejandro Taboada</span>
-    <span class="quote-mark end">”</span>
-  </section>
-    <section id="works" class="projects-section">
-    <div class="section-title-wrapper">
-      <div class="section-title">
-        <h2>#Proyectos</h2>
-        <div class="title-line"></div>
+      <div class="hero-ctas">
+        <a href="#contact" class="apple-button">¡Contáctame!</a>
+        <a href="/projects" class="apple-button-secondary" style="margin-left: 1rem;">Ver proyectos</a>
       </div>
     </div>
+    
+    <div class="hero-image-wrapper">
+      <div class="image-bg-glow"></div>
+      <img src="/foto.jpg" alt="Moises Casanova" class="hero-img" />
+    </div>
+  </section>
 
-    <div class="projects-grid">
+  <!-- Status Section -->
+  <section class="status-banner scroll-reveal delay-1">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span class="status-text">Disponible para nuevos proyectos de desarrollo backend y frontend</span>
+    </div>
+  </section>
+
+  <!-- Quote Section -->
+  <section class="quote-section scroll-reveal delay-2">
+    <blockquote class="apple-quote">
+      <p>“Si puedes imaginarlo, puedes programarlo.”</p>
+      <cite class="quote-author">— Alejandro Taboada</cite>
+    </blockquote>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section scroll-reveal">
+    <div class="about-grid">
+      <div class="about-content">
+        <div class="section-tag">Sobre mí</div>
+        <h2>Construyendo la infraestructura del mañana.</h2>
+        <p class="intro-p">
+          Soy estudiante de Ingeniería en Sistemas en el Instituto Tecnológico de Mérida (ITM). Mi verdadera pasión reside en el desarrollo backend, donde disfruto enormemente diseñando bases de datos, APIs REST y la lógica interna que hace funcionar las plataformas web.
+        </p>
+        <p>
+          Además, expando activamente mis habilidades en el frontend para ofrecer soluciones integrales de principio a fin. Creo firmemente en la escritura de código limpio, la adaptabilidad tecnológica y el trabajo en equipo para superar desafíos técnicos complejos.
+        </p>
+      </div>
       
-      <div class="project-card">
-        <div class="card-image">
+      <div class="about-image-wrapper">
+        <img src="/foto2.jpeg" alt="Foto de Moises Casanova" class="about-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Summary Section (Vista Rápida) -->
+  <section id="projects-summary" class="projects-summary-section scroll-reveal">
+    <div class="section-header">
+      <div class="section-tag">Proyectos</div>
+      <h2>Trabajos Destacados</h2>
+      <p class="section-desc">Una selección de proyectos independientes y colaboraciones profesionales recientes.</p>
+    </div>
+
+    <div class="summary-grid">
+      
+      <div class="project-summary-card">
+        <div class="summary-card-image">
           <img src="/Recurstack.jpeg" alt="RecurStack" />
         </div>
-        <div class="card-techs">
-          Astro CSS Js Ts SupaBase 
-        </div>
-        <div class="card-content">
+        <div class="summary-card-content">
+          <div class="summary-tech-pills">
+            <span>Astro</span>
+            <span>TypeScript</span>
+            <span>Supabase</span>
+          </div>
           <h3>RecurStack</h3>
-          <p class="text-light">RecurStack es un centro de recursos curado, diseñado para agilizar el flujo de trabajo de los desarrolladores web. La plataforma centraliza una vasta colección de herramientas, librerías, guías y recursos esenciales, permitiendo a los desarrolladores encontrar exactamente lo que necesitan sin perder tiempo en búsquedas.</p>
-          <div class="card-links">
-            <a target="_blank" href="https://recurstack.vercel.app/" class="card-button">Enlace</a>
-            <a target="_blank"  href="https://github.com/mecottl/RecurStack" class="card-button">Repositorio</a>
-          </div>
+          <p>Plataforma para centralizar herramientas y guías de desarrollo web con un enfoque moderno de productividad.</p>
+          <a href="/projects" class="summary-link">Detalles del proyecto ➔</a>
         </div>
       </div>
 
-      <div class="project-card">
-        <div class="card-image">
-          <img src="/TaskWare.jpeg" alt="Proyecto Taskware" />
+      <div class="project-summary-card">
+        <div class="summary-card-image">
+          <img src="/jaica.png" alt="JAICA Journal" />
         </div>
-        <div class="card-techs">
-          React Express Node.js SupaBase
-        </div>
-        <div class="card-content">
-          <h3>Taskware</h3>
-          <p class="text-light">TaskWare es una plataforma de organización diseñada para equipos de estudiantes. Permite a los usuarios compartir un espacio de trabajo para gestionar proyectos, tareas y plazos. Con vistas de lista intuitivas y un calendario integrado, TaskWare simplifica la colaboración y asegura que todo el equipo esté sincronizado.</p>
-          <div class="card-links">
-            <a target="_blank"  href="https://task-ware-ashy.vercel.app/" class="card-button">Enlace</a>
-            <a target="_blank"  href="https://github.com/M0I0-0/TaskWare" class="card-button">Repositorio</a>    
+        <div class="summary-card-content">
+          <div class="summary-tech-pills">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>MySQL</span>
           </div>
+          <h3>JAICA Journal</h3>
+          <p>Desarrollo backend y mantenimiento técnico para el portal web de la revista científica JAICA.</p>
+          <a href="/projects" class="summary-link">Detalles de la colaboración ➔</a>
         </div>
       </div>
 
-      <div class="project-card">
-        <div class="card-image">
-          <img src="/Trazo.jpeg" alt="App CV" />
-        </div>
-        <div class="card-techs">
-          HTML CSS JS Node.js Express SQLite
-        </div>
-        <div class="card-content">
-          <h3>Trazo</h3>
-          <p class="text-light">Trazo es una aplicación web que utiliza IA para revolucionar la creación de currículums. La plataforma guía a los usuarios, optimiza la redacción de sus logros y sugiere mejoras clave para destacar en el mercado laboral. Trazo convierte la información del usuario en un CV profesional y efectivo en cuestión de minutos./p>
-          <div class="card-links">
-            <a target="_blank"  href="https://github.com/Eduard0PC/TrazoCV" class="card-button">Repositorio</a>
-          </div>
-        </div>
-      </div>
+    </div>
+
+    <div class="summary-cta-wrapper">
+      <a href="/projects" class="apple-button">Ver todos los proyectos</a>
+    </div>
+  </section>
+
+  <!-- Skills Summary Section (Vista Rápida) -->
+  <section id="skills-summary" class="skills-summary-section scroll-reveal">
+    <div class="section-header">
+      <div class="section-tag">Habilidades</div>
+      <h2>Stack Tecnológico</h2>
+      <p class="section-desc">Herramientas y tecnologías principales que forman parte de mi flujo de desarrollo diario.</p>
+    </div>
+
+    <div class="skills-summary-grid">
       
-    </div>
-  </section>
-  <section id="skills" class="skills-section">
-    <div class="section-title">
-      <h2>#skills</h2>
-      <div class="title-line"></div>
+      <div class="skill-summary-card">
+        <h3>Backend & BD</h3>
+        <p>Node.js, Express, Laravel, MySQL, SQLite, Supabase</p>
+      </div>
+
+      <div class="skill-summary-card">
+        <h3>Frontend</h3>
+        <p>React, Astro, HTML, CSS, JavaScript</p>
+      </div>
+
+      <div class="skill-summary-card">
+        <h3>Herramientas & Otros</h3>
+        <p>Git, Postman, APIs REST, JSON, Hostinger, Vercel</p>
+      </div>
+
     </div>
 
-    <div class="skills-content-wrapper">
-      <div class="skills-decorations">
-        <div class="decor-dots dots-1"></div>
-        <div class="decor-square square-1"></div>
-        <div class="decor-dots dots-2"></div>
-        <div class="decor-square-group">
-          <div class="decor-square square-2"></div>
-          <div class="decor-square square-3"></div>
-        </div>
-        <div class="decor-square square-4"></div>
-      </div>
-      <div class="skills-grid">
-        <div class="skills-column">
-          <div class="skill-box">
-            <h3>Lenguajes</h3>
-            <ul>
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>c# aprendiendo</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3>Otros</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-            </ul>
-          </div>
-        </div>
-        <div class="skills-column">
-          <div class="skill-box">
-            <h3>Base de Datos</h3>
-            <ul>
-              <li>SQLite</li>
-              <li>SupaBase</li>
-            </ul>
-          </div>
-        </div>
-        <div class="skills-column">
-          <div class="skill-box">
-            <h3>Herramientas</h3>
-            <ul>
-              <li>VSCode</li>
-              <li>Figma</li>
-              <li>Git</li>
-              <li>GitHub</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3>Frameworks</h3>
-            <ul>
-              <li>React</li>
-              <li>Astro</li>
-              <li>Express.js</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+    <div class="summary-cta-wrapper">
+      <a href="/skills" class="apple-button-secondary">Ver stack completo y certificaciones</a>
     </div>
   </section>
 
-
-
-  <section id="about-me" class="about-section">
-    <div class="about-text">
-      <div class="section-title">
-        <h2>#Acerca de mi</h2>
-        <div class="title-line"></div>
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section scroll-reveal">
+    <div class="contact-card">
+      <div class="contact-header">
+        <div class="section-tag">Contacto</div>
+        <h2>Hablemos de tu próximo proyecto.</h2>
+        <p>¿Tienes una idea en mente o un reto técnico que requiera código eficiente y robusto? Escríbeme y diseñemos la solución.</p>
       </div>
-      <p class="text-light">¡Hola! Soy Moises Casanova</p>
-      <p>
-        Estudiante de Ing. en Sistemas (ITM). Soy un desarrollador web con una fuerte inclinación por el backend, ya que disfruto construyendo la lógica y la funcionalidad de las aplicaciones.
-      </p>
-      <p>
-        A la par, estoy expandiendo activamente mis habilidades en front-end, ya que busco una comprensión integral del desarrollo. Me mantengo al día con nuevas tecnologías, promuevo las buenas prácticas y disfruto colaborando. Busco aplicar mi capacidad de análisis en proyectos que representen un verdadero desafío técnico.
-      </p>
-    </div>
-    
-    <div class="about-image">
-      <img src="/foto2.jpeg" alt="Foto de moises casanova" />
-      <div class="decor-dots dots-about-1"></div>
-      <div class="decor-dots dots-about-2"></div>
-    </div>
-  </section>
 
-  <section id="contacts" class="contacts-section">
-    <div class="contacts-text">
-      <div class="section-title">
-        <h2>#Contactos</h2>
-        <div class="title-line"></div>
-      </div>
-      <p class="text-light">
-        <strong>¿Tienes una idea que necesita código o un desafío técnico que resolver?</strong> <br>
-        Me especializo en construir soluciones eficientes.Envíame un mensaje y hablemos sobre cómo podemos hacer tu proyecto realidad.
-      </p>
-      <div class="decor-dots dots-contact"></div>
-    </div>
-    
-    <div class="contacts-box">
-      <div class="skill-box">
-        <h3>Envíame un mensaje aquí</h3>
-<ul>
-          <li class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <a href="tel:9993787874">999 378 7874</a>
-          </li>
-          <li class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.5 1.2-.5 2V21"/></svg>
-            <a href="https://github.com/M0I0-0" target="_blank" rel="noopener noreferrer">M0I0-0</a>
-          </li>
-          <li class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:MoisesCasanova11@outlook.com">MoisesCasanova11@outlook.com</a>
-          </li>
-        </ul>
+      <div class="contact-methods">
+        <a href="mailto:MoisesCasanova11@outlook.com" class="contact-pill-link">
+          <div class="pill-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="pill-details">
+            <span class="pill-label">Correo electrónico</span>
+            <span class="pill-value">MoisesCasanova11@outlook.com</span>
+          </div>
+        </a>
+
+        <a href="tel:9993787874" class="contact-pill-link">
+          <div class="pill-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="pill-details">
+            <span class="pill-label">Teléfono / WhatsApp</span>
+            <span class="pill-value">999 378 7874</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/M0I0-0" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
+          <div class="pill-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </div>
+          <div class="pill-details">
+            <span class="pill-label">GitHub Profile</span>
+            <span class="pill-value">github.com/M0I0-0</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
-
-  </Layout>
+</Layout>
 
 <style>
-  /* --- ESTILOS EXISTENTES (NO TOCAR) --- */
+  /* --- Hero Section --- */
   .hero-section {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-    margin-bottom: 5rem;
-  }
-  .hero-text { flex-basis: 55%; }
-  .hero-text h2 {
-    font-size: 2.2em;
-    color: var(--text-dark);
-    font-family: var(--font-body);
-    font-weight: bold;
-    line-height: 1.4;
-  }
-  .hero-text .highlight-text { color: var(--accent-primary); }
-  .hero-text p { font-size: 1.1em; margin-top: 1rem; }
-  .cta-button {
-    display: inline-block;
-    border: 1px solid var(--border-color);
-    padding: 0.5em 1.5em;
-    margin-top: 1.5rem;
-    font-family: var(--font-heading);
-    color: var(--text-dark);
-  }
-  .cta-button:hover { background-color: #f3f3f3; }
-  .hero-image { flex-basis: 40%; position: relative; }
-  .hero-image img {
-    width: 100%;
-    max-width: 350px;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-  }
-  .hero-image .image-frame {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    right: -20px;
-    bottom: -20px;
-    border: 2px solid var(--accent-secondary);
-    z-index: -1;
-  }
-  .status-banner {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75em;
-    padding: 0.5em 1.5em;
-    margin: 3rem 0;
-  }
-  .status-banner .status-dot {
-    width: 10px;
-    height: 10px;
-    background-color: var(--accent-primary);
-    border-radius: 50%;
-  }
-  .quote-section {
-    position: relative;
-    padding: 2em 3em;
-    margin: 5rem 0;
-    max-width: 80%;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
-  .quote-section p { font-size: 1.5em; font-weight: 600; }
-  .quote-section .quote-mark {
-    position: absolute;
-    font-size: 5em;
-    color: var(--accent-primary);
-    opacity: 0.5;
-    top: -0.2em;
-    left: 0.2em;
-  }
-  .quote-section .quote-mark.end {
-    top: auto;
-    left: auto;
-    bottom: -0.5em;
-    right: 0.2em;
-  }
-  .quote-section .quote-author {
-    font-family: var(--font-heading);
-    color: var(--text-light);
-  }
-  .skills-section { padding: 5rem 0; }
-  .section-title {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 4rem;
-  }
-  .section-title h2 { margin-bottom: 0; }
-  .section-title .title-line {
-    width: 200px;
-    height: 1px;
-    background-color: var(--border-color);
-  }
-  .skills-content-wrapper {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 3rem;
-    align-items: center;
-  }
-  .skills-decorations { position: relative; height: 400px; }
-  .decor-dots {
-    position: absolute;
-    width: 50px;
-    height: 50px;
-    background-image: radial-gradient(var(--border-color) 1.5px, transparent 1.5px);
-    background-size: 12px 12px;
-  }
-  .decor-square { position: absolute; border: 1px solid var(--border-color); }
-  .decor-dots.dots-1 { top: 10px; left: 20px; }
-  .decor-square.square-1 { top: 30px; left: 150px; width: 60px; height: 60px; }
-  .decor-dots.dots-2 { top: 150px; left: 100px; }
-  .decor-square.square-4 { top: 200px; left: 250px; width: 40px; height: 40px; }
-  .decor-square-group { position: absolute; top: 220px; left: 40px; }
-  .decor-square.square-2 {
-    position: relative;
-    width: 70px;
-    height: 70px;
-    border-color: var(--accent-primary);
-  }
-  .decor-square.square-3 {
-    width: 70px;
-    height: 70px;
-    border-color: var(--accent-primary);
-    position: absolute;
-    top: 20px;
-    left: 20px;
-  }
-  .skills-grid {
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-  .skills-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .skill-box {
-    border: 1px solid var(--border-color);
-    padding: 1.25rem;
-  }
-  .skill-box h3 {
-    font-family: var(--font-heading);
-    color: var(--text-dark);
-    font-size: 1.1em;
-    font-weight: 600;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.75rem;
-    margin-bottom: 1rem;
-  }
-  .skill-box ul { list-style: none; }
-  .skill-box li {
-    font-family: var(--font-heading);
-    color: var(--text-light);
-    line-height: 2;
-    font-size: 0.95em;
-  }
-
-  /* ================================================================
-    NUEVO CSS AÑADIDO DESDE AQUÍ
-    ================================================================
-  */
-
-  /* --- 5. ESTILOS DE LA SECCIÓN DE PROYECTOS --- */
-  .projects-section {
-    padding: 5rem 0;
-  }
-
-  .section-title-wrapper {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    /* Quitamos el margen inferior del .section-title y lo ponemos aquí */
-    margin-bottom: 4rem; 
-  }
-
-  .section-title-wrapper .section-title {
-    margin-bottom: 0; /* Reseteamos el margen que tenía antes */
-  }
-
-  .view-all {
-    font-family: var(--font-heading);
-    color: var(--text-dark);
-    font-weight: 600;
-    white-space: nowrap; /* Evita que el texto se rompa */
-  }
-  
-  .projects-grid {
-    display: grid;
-    /* Creamos 3 columnas, cada una toma 1 fracción de espacio */
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 1.5rem;
-  }
-
-  .project-card {
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-light); /* Asegura que la tarjeta tenga fondo */
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  }
-
-  .project-card:hover {
-    transform: translateY(-5px); /* Pequeño efecto al pasar el mouse */
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  }
-  
-  .project-card .card-image img {
-    width: 100%;
-    height: auto; /* Mantiene la proporción */
-    display: block; /* Elimina espacio en blanco inferior */
-  }
-  
-  .project-card .card-techs {
-    font-family: var(--font-heading);
-    color: var(--text-light);
-    padding: 0.75rem 1.25rem;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    font-size: 0.9em;
-    /* Para que no se rompa en varias líneas */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  
-  .project-card .card-content {
-    padding: 1.25rem;
-  }
-  
-  .project-card h3 {
-    font-family: var(--font-heading);
-    color: var(--text-dark);
-    font-size: 1.5em; /* 24px */
-    margin-bottom: 0.5rem;
-  }
-  
-  .project-card p {
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    font-size: 1em;
-  }
-  
-  .card-links {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap; /* Para que los botones se ajusten */
-  }
-  
-  .card-button {
-    display: inline-block;
-    border: 1px solid var(--border-color);
-    padding: 0.4em 1em;
-    font-family: var(--font-heading);
-    color: var(--text-dark);
-    font-size: 0.9em;
-    transition: background-color 0.2s ease;
-  }
-  .card-button:hover {
-    background-color: #f0ebe2; /* Un hover sutil del color de fondo */
-  }
-
-  /* --- 6. ESTILOS DE LA SECCIÓN ABOUT-ME --- */
-  .about-section {
-    display: grid;
-    /* Damos más espacio al texto que a la imagen */
-    grid-template-columns: 1.2fr 1fr; 
-    gap: 3rem;
-    align-items: center;
-    padding: 5rem 0;
-  }
-  
-  .about-text .text-light {
-    font-size: 1.1em;
-    margin-bottom: 1.5rem;
-  }
-  
-  .about-text p {
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    max-width: 600px; /* Evita que el texto sea demasiado ancho */
-  }
-  
-  .about-image {
-    position: relative; /* Para posicionar los puntos decorativos */
-  }
-  
-  .about-image img {
-    width: 100%;
-    max-width: 400px;
-    display: block;
-    border-radius: 20px;
-    margin: 0 auto; /* Centra la imagen si es más pequeña que el contenedor */
-  }
-  
-  /* Posicionamos los puntos decorativos */
-  .dots-about-1 {
-    top: -20px;
-    left: 20px;
-    z-index: -1;
-  }
-  .dots-about-2 {
-    bottom: -20px;
-    right: 20px;
-    z-index: -1;
-  }
-
-  /* --- 7. ESTILOS DE LA SECCIÓN CONTACTS --- */
-  .contacts-section {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
+    align-items: center;
     gap: 3rem;
-    align-items: flex-start; /* Alinea arriba para que la caja no se estire */
-    padding: 5rem 0;
+    padding: 4rem 0;
+    min-height: 70vh;
   }
-  
-  .contacts-text p {
-    color: var(--text-light);
-    font-size: 1.1em;
-    max-width: 600px;
+
+  .hero-title {
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
   }
-  
-  .dots-contact {
-    top: 180px; /* Posición de los puntos de la izquierda */
-    left: 20px;
+
+  .gold-gradient {
+    color: var(--accent-gold);
+    display: inline-block;
   }
-  
-  .contacts-box {
-    max-width: 400px; /* Limita el ancho de la caja de contacto */
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
   }
-  
-  .contact-item {
+
+  .hero-ctas {
     display: flex;
     align-items: center;
-    gap: 1rem; /* Espacio entre el ícono y el texto */
-    color: var(--text-light);
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-img:hover {
+    transform: scale(1.03) translateY(-5px);
+  }
+
+  .image-bg-glow {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(209, 168, 82, 0.1) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* --- Status Banner --- */
+  .status-banner {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1.5rem;
+    border-radius: 980px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-gold);
+    animation: pulse-glow 2s infinite;
+  }
+
+  .status-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  @keyframes pulse-glow {
+    0% { transform: scale(0.95); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.5; }
+  }
+
+  /* --- Quote Section --- */
+  .quote-section {
+    padding: 5rem 0;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin: 4rem 0;
+  }
+
+  .apple-quote {
+    text-align: center;
+    max-width: 800px;
+  }
+
+  .apple-quote p {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .quote-author {
     font-family: var(--font-heading);
-    font-size: 1em;
-  }
-  .contact-item svg {
-    width: 24px;
-    height: 24px;
-    color: var(--text-light);
+    color: var(--accent-gold);
+    font-size: 1.05rem;
+    font-style: normal;
+    font-weight: 500;
   }
 
-  /* --- ESTILOS RESPONSIVE (MODIFICADOS) --- */
-
-  /* Para tablets y pantallas medianas */
-  @media (max-width: 900px) {
-    .skills-content-wrapper {
-      grid-template-columns: 1fr;
-    }
-    .skills-decorations {
-      display: none;
-    }
-
-    /* NUEVO RESPONSIVE */
-    .projects-grid {
-      /* Pasa de 3 columnas a 2 */
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .about-section,
-    .contacts-section {
-      /* Pasa a 1 columna */
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-    .about-image {
-      grid-row: 1; /* Pone la imagen arriba en la sección "about" */
-    }
-    .about-text .section-title,
-    .contacts-text .section-title {
-      justify-content: center; /* Centra el título y la línea */
-    }
-    .dots-contact {
-      display: none; /* Oculta puntos en responsive */
-    }
-    .contacts-box {
-      margin: 0 auto; /* Centra la caja de contacto */
-    }
+  /* --- About Section --- */
+  .about-section {
+    padding: 5rem 0;
   }
 
-  /* Para móviles pequeños */
-  @media (max-width: 600px) {
-    .skills-grid {
-      flex-direction: column;
-    }
-
-    /* NUEVO RESPONSIVE */
-    .projects-grid {
-      /* Pasa de 2 columnas a 1 */
-      grid-template-columns: 1fr;
-    }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
   }
 
-  /* Específico del Hero (EXISTENTE) */
-  @media (max-width: 768px) {
+  .section-tag {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+  }
+
+  .about-content h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-p {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .about-content p {
+    margin-bottom: 1.25rem;
+  }
+
+  .about-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .about-img:hover {
+    transform: scale(1.02);
+  }
+
+  /* --- Projects & Skills Summaries --- */
+  .projects-summary-section, .skills-summary-section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-top: 0.5rem;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .project-summary-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-summary-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(209, 168, 82, 0.3);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  }
+
+  .summary-card-image {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #0b0d08;
+  }
+
+  .summary-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+
+  .project-summary-card:hover .summary-card-image img {
+    transform: scale(1.04);
+  }
+
+  .summary-card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .summary-tech-pills {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .summary-tech-pills span {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    background-color: rgba(209, 168, 82, 0.08);
+    border: 1px solid rgba(209, 168, 82, 0.15);
+    padding: 1px 6px;
+    border-radius: 980px;
+  }
+
+  .project-summary-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-summary-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .summary-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    transition: color 0.2s;
+  }
+
+  .summary-link:hover {
+    color: var(--text-primary);
+  }
+
+  .summary-cta-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  /* Skills Summary Preview */
+  .skills-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .skill-summary-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+  }
+
+  .skill-summary-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(209, 168, 82, 0.3);
+  }
+
+  .skill-summary-card h3 {
+    font-size: 1.15rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-summary-card p {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+
+  /* --- Contact Section --- */
+  .contact-section {
+    padding: 4rem 0 6rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .contact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 36px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);
+  }
+
+  .contact-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 1rem;
+  }
+
+  .contact-header p {
+    font-size: 1.05rem;
+    max-width: 440px;
+    margin-bottom: 0;
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-pill-link {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-pill-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(209, 168, 82, 0.3);
+    transform: translateX(5px);
+  }
+
+  .pill-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(209, 168, 82, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-gold);
+    transition: all 0.3s;
+  }
+
+  .contact-pill-link:hover .pill-icon {
+    background-color: var(--accent-gold);
+    color: var(--bg-dark);
+  }
+
+  .pill-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pill-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+  }
+
+  .pill-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* --- Responsive Styles (Extremadamente Responsivo) --- */
+  @media (max-width: 1024px) {
     .hero-section {
-      flex-direction: column-reverse;
+      grid-template-columns: 1fr;
       text-align: center;
+      padding: 2rem 0;
+      gap: 3rem;
+    }
+
+    .hero-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-ctas {
+      justify-content: center;
+    }
+
+    .hero-image-wrapper {
+      grid-row: 1; /* Retrato arriba en móviles */
+    }
+
+    .hero-img {
+      max-width: 290px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 3rem;
+    }
+
+    .about-image-wrapper {
+      grid-row: 1; /* Retrato arriba en móvil */
+    }
+
+    .about-img {
+      max-width: 290px;
+    }
+
+    .skills-summary-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .summary-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .contact-card {
+      grid-template-columns: 1fr;
+      padding: 3rem;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-card {
+      padding: 2.5rem 1.5rem;
+      border-radius: 24px;
+    }
+    .contact-header {
+      text-align: center;
+    }
+    .contact-header p {
+      margin-left: auto;
+      margin-right: auto;
     }
   }
 </style>

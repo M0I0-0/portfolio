@@ -1,14 +1,15 @@
-/* 1. VARIABLES CSS (PALETA DE TU FIGMA) */
+/* 1. VARIABLES CSS (PALETA ÓLEO JARDÍN OSCURO & ESTILO APPLE) */
 :root {
-  --bg-light: #e6e0d1;     /* El fondo beige principal */
-  --text-dark: #3a352f;    /* El texto principal oscuro */
-  --text-light: #8c887d;   /* Texto secundario (como "who am i?") */
-  --accent-primary: #7b7fda; /* El azul/púrpura de los títulos */
-  --accent-secondary: #f7d708; /* El amarillo del borde de la foto */
-  --border-color: #c4bfb6;   /* El color de los bordes de cajas */
+  --bg-dark: #0f130c;           /* Fondo verde bosque profundo óleo */
+  --bg-card: #171d13;           /* Fondo de tarjetas verde oliva oscuro */
+  --text-primary: #eae5d9;      /* Texto principal crema cálido */
+  --text-secondary: #86927f;    /* Texto secundario verde oliva grisáceo */
+  --accent-gold: #d1a852;       /* Oro antiguo */
+  --accent-orange: #cf7c3c;     /* Naranja floral terracota */
+  --border-color: rgba(134, 146, 127, 0.15); /* Bordes sutiles */
   
-  --font-body: 'Arial', 'Helvetica', sans-serif; /* Puedes cambiar esto por una fuente más estilizada */
-  --font-heading: 'Consolas', 'Menlo', 'monospace'; /* Fuente para títulos */
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* 2. RESET Y ESTILOS GLOBALES */
@@ -18,46 +19,159 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
-  background-color: var(--bg-light);
-  color: var(--text-dark);
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Scrollbar premium */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #252d20;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
 }
 
 /* 3. ESTILOS DE TEXTO GLOBALES */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--accent-primary);
-  margin-bottom: 0.75em;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.2;
+  margin-bottom: 0.5em;
 }
 
-h1 { font-size: 2.5em; } /* /contacts */
-h2 { font-size: 2em; } /* #projects */
-h3 { font-size: 1.5em; }
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
 
 p {
+  color: var(--text-secondary);
   margin-bottom: 1em;
 }
 
 a {
-  color: var(--text-dark);
+  color: var(--text-primary);
   text-decoration: none;
-  font-weight: 600;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 /* Clases de utilidad */
 .text-light {
-  color: var(--text-light);
-  font-family: var(--font-heading);
-  font-size: 0.9em;
+  color: var(--text-secondary);
+  font-size: 0.95em;
 }
 
 .simple-border {
   border: 1px solid var(--border-color);
   padding: 1em;
+}
+
+/* --- ANIMACIONES DE REVELADO AL SCROLL (ESTILO APPLE) --- */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Animaciones con retraso secuencial para grids */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* Realce dorado fino */
+.sketch-highlight {
+  color: var(--accent-gold);
+  background: linear-gradient(rgba(209, 168, 82, 0.15), rgba(209, 168, 82, 0.15));
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline;
+}
+
+/* Botón premium estilo Apple */
+.apple-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  background-color: var(--text-primary);
+  color: var(--bg-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 980px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.apple-button:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+  transform: scale(1.02);
+}
+
+.apple-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 980px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.apple-button-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-primary);
+  transform: scale(1.02);
 }

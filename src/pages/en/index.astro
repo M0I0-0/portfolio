@@ -1,0 +1,693 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Home" lang="en">
+  <!-- Hero Section -->
+  <section id="home" class="hero-section scroll-reveal">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        Moises Casanova. <br />
+        <span class="gold-gradient">Web design and backend power.</span>
+      </h1>
+      <p class="hero-subtitle">
+        We create fast, intuitive, and robust digital experiences. Where server-side logic meets pristine aesthetics.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="apple-button">Contact me!</a>
+        <a href="/en/projects" class="apple-button-secondary" style="margin-left: 1rem;">View projects</a>
+      </div>
+    </div>
+    
+    <div class="hero-image-wrapper">
+      <div class="image-bg-glow"></div>
+      <img src="/foto.jpg" alt="Moises Casanova" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- Status Section -->
+  <section class="status-banner scroll-reveal delay-1">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span class="status-text">Available for new backend and frontend development projects</span>
+    </div>
+  </section>
+
+  <!-- Quote Section -->
+  <section class="quote-section scroll-reveal delay-2">
+    <blockquote class="apple-quote">
+      <p>“If you can imagine it, you can program it.”</p>
+      <cite class="quote-author">— Alejandro Taboada</cite>
+    </blockquote>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section scroll-reveal">
+    <div class="about-grid">
+      <div class="about-content">
+        <div class="section-tag">About me</div>
+        <h2>Building tomorrow's infrastructure.</h2>
+        <p class="intro-p">
+          I am a Systems Engineering student at the Instituto Tecnológico de Mérida (ITM). My true passion lies in backend development, where I deeply enjoy designing databases, REST APIs, and the core server logic that powers web platforms.
+        </p>
+        <p>
+          At the same time, I am actively expanding my skills in frontend development to deliver complete end-to-end solutions. I strongly believe in writing clean code, technological adaptability, and teamwork to overcome complex technical challenges.
+        </p>
+      </div>
+      
+      <div class="about-image-wrapper">
+        <img src="/foto2.jpeg" alt="Moises Casanova Profile" class="about-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Summary Section (Quick View) -->
+  <section id="projects-summary" class="projects-summary-section scroll-reveal">
+    <div class="section-header">
+      <div class="section-tag">Projects</div>
+      <h2>Featured Works</h2>
+      <p class="section-desc">A curated selection of independent projects and recent professional collaborations.</p>
+    </div>
+
+    <div class="summary-grid">
+      
+      <div class="project-summary-card">
+        <div class="summary-card-image">
+          <img src="/Recurstack.jpeg" alt="RecurStack" />
+        </div>
+        <div class="summary-card-content">
+          <div class="summary-tech-pills">
+            <span>Astro</span>
+            <span>TypeScript</span>
+            <span>Supabase</span>
+          </div>
+          <h3>RecurStack</h3>
+          <p>A web platform to centralize resources, tools, and guides for developers with a focus on modern productivity.</p>
+          <a href="/en/projects" class="summary-link">Project Details ➔</a>
+        </div>
+      </div>
+
+      <div class="project-summary-card">
+        <div class="summary-card-image">
+          <img src="/jaica.png" alt="JAICA Journal" />
+        </div>
+        <div class="summary-card-content">
+          <div class="summary-tech-pills">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>MySQL</span>
+          </div>
+          <h3>JAICA Journal</h3>
+          <p>Backend development and technical maintenance for the JAICA scientific journal scientific web portal.</p>
+          <a href="/en/projects" class="summary-link">Collaboration Details ➔</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="summary-cta-wrapper">
+      <a href="/en/projects" class="apple-button">View all projects</a>
+    </div>
+  </section>
+
+  <!-- Skills Summary Section (Quick View) -->
+  <section id="skills-summary" class="skills-summary-section scroll-reveal">
+    <div class="section-header">
+      <div class="section-tag">Skills</div>
+      <h2>Tech Stack</h2>
+      <p class="section-desc">Core tools and languages that form the foundation of my daily development flow.</p>
+    </div>
+
+    <div class="skills-summary-grid">
+      
+      <div class="skill-summary-card">
+        <h3>Backend & DB</h3>
+        <p>Node.js, Express, Laravel, MySQL, SQLite, Supabase</p>
+      </div>
+
+      <div class="skill-summary-card">
+        <h3>Frontend</h3>
+        <p>React, Astro, HTML, CSS, JavaScript</p>
+      </div>
+
+      <div class="skill-summary-card">
+        <h3>Tools & Others</h3>
+        <p>Git, Postman, REST APIs, JSON, Hostinger, Vercel</p>
+      </div>
+
+    </div>
+
+    <div class="summary-cta-wrapper">
+      <a href="/en/skills" class="apple-button-secondary">View full stack & credentials</a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section scroll-reveal">
+    <div class="contact-card">
+      <div class="contact-header">
+        <div class="section-tag">Contact</div>
+        <h2>Let's talk about your next project.</h2>
+        <p>Do you have an idea in mind or a technical challenge that requires efficient and robust code? Write to me and let's design the solution.</p>
+      </div>
+
+      <div class="contact-methods">
+        <a href="mailto:MoisesCasanova11@outlook.com" class="contact-pill-link">
+          <div class="pill-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="pill-details">
+            <span class="pill-label">Email address</span>
+            <span class="pill-value">MoisesCasanova11@outlook.com</span>
+          </div>
+        </a>
+
+        <a href="tel:9993787874" class="contact-pill-link">
+          <div class="pill-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="pill-details">
+            <span class="pill-label">Phone / WhatsApp</span>
+            <span class="pill-value">999 378 7874</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/M0I0-0" target="_blank" rel="noopener noreferrer" class="contact-pill-link">
+          <div class="pill-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </div>
+          <div class="pill-details">
+            <span class="pill-label">GitHub Profile</span>
+            <span class="pill-value">github.com/M0I0-0</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* --- Hero Section --- */
+  .hero-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem 0;
+    min-height: 70vh;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+  }
+
+  .gold-gradient {
+    color: var(--accent-gold);
+    display: inline-block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-img:hover {
+    transform: scale(1.03) translateY(-5px);
+  }
+
+  .image-bg-glow {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(209, 168, 82, 0.1) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* --- Status Banner --- */
+  .status-banner {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1.5rem;
+    border-radius: 980px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-gold);
+    animation: pulse-glow 2s infinite;
+  }
+
+  .status-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  @keyframes pulse-glow {
+    0% { transform: scale(0.95); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.5; }
+  }
+
+  /* --- Quote Section --- */
+  .quote-section {
+    padding: 5rem 0;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin: 4rem 0;
+  }
+
+  .apple-quote {
+    text-align: center;
+    max-width: 800px;
+  }
+
+  .apple-quote p {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .quote-author {
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-size: 1.05rem;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* --- About Section --- */
+  .about-section {
+    padding: 5rem 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .section-tag {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+  }
+
+  .about-content h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-p {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .about-content p {
+    margin-bottom: 1.25rem;
+  }
+
+  .about-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .about-img:hover {
+    transform: scale(1.02);
+  }
+
+  /* --- Projects & Skills Summaries --- */
+  .projects-summary-section, .skills-summary-section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-top: 0.5rem;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .project-summary-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-summary-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(209, 168, 82, 0.3);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  }
+
+  .summary-card-image {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #0b0d08;
+  }
+
+  .summary-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+  }
+
+  .project-summary-card:hover .summary-card-image img {
+    transform: scale(1.04);
+  }
+
+  .summary-card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .summary-tech-pills {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .summary-tech-pills span {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    background-color: rgba(209, 168, 82, 0.08);
+    border: 1px solid rgba(209, 168, 82, 0.15);
+    padding: 1px 6px;
+    border-radius: 980px;
+  }
+
+  .project-summary-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-summary-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+  }
+
+  .summary-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    transition: color 0.2s;
+  }
+
+  .summary-link:hover {
+    color: var(--text-primary);
+  }
+
+  .summary-cta-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  /* Skills Summary Preview */
+  .skills-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .skill-summary-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+  }
+
+  .skill-summary-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(209, 168, 82, 0.3);
+  }
+
+  .skill-summary-card h3 {
+    font-size: 1.15rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-summary-card p {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+
+  /* --- Contact Section --- */
+  .contact-section {
+    padding: 4rem 0 6rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .contact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 36px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);
+  }
+
+  .contact-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 1rem;
+  }
+
+  .contact-header p {
+    font-size: 1.05rem;
+    max-width: 440px;
+    margin-bottom: 0;
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-pill-link {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-pill-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(209, 168, 82, 0.3);
+    transform: translateX(5px);
+  }
+
+  .pill-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(209, 168, 82, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-gold);
+    transition: all 0.3s;
+  }
+
+  .contact-pill-link:hover .pill-icon {
+    background-color: var(--accent-gold);
+    color: var(--bg-dark);
+  }
+
+  .pill-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pill-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+  }
+
+  .pill-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* --- Responsive Styles (Extremadamente Responsivo) --- */
+  @media (max-width: 1024px) {
+    .hero-section {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 2rem 0;
+      gap: 3rem;
+    }
+
+    .hero-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-ctas {
+      justify-content: center;
+    }
+
+    .hero-image-wrapper {
+      grid-row: 1; /* Profile image on top for mobile hero */
+    }
+
+    .hero-img {
+      max-width: 290px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 3rem;
+    }
+
+    .about-image-wrapper {
+      grid-row: 1; /* Profile image on top for mobile about */
+    }
+
+    .about-img {
+      max-width: 290px;
+    }
+
+    .skills-summary-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .summary-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .contact-card {
+      grid-template-columns: 1fr;
+      padding: 3rem;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-card {
+      padding: 2.5rem 1.5rem;
+      border-radius: 24px;
+    }
+    .contact-header {
+      text-align: center;
+    }
+    .contact-header p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+</style>

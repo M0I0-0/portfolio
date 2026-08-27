@@ -1,0 +1,269 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Proyectos" lang="es">
+  <section class="projects-section">
+    
+    <!-- Proyectos Propios -->
+    <div class="section-header scroll-reveal">
+      <div class="section-tag">Mi Trabajo</div>
+      <h2>Proyectos Independientes</h2>
+      <p class="section-desc">Soluciones diseñadas desde cero, priorizando el rendimiento, la experiencia de usuario y una sólida lógica de negocio.</p>
+    </div>
+
+    <div class="projects-grid">
+      
+      <div class="project-card scroll-reveal delay-1">
+        <div class="card-image">
+          <img src="/Recurstack.jpeg" alt="RecurStack" />
+        </div>
+        <div class="card-content">
+          <div class="tech-pills">
+            <span>Astro</span>
+            <span>JavaScript</span>
+            <span>TypeScript</span>
+            <span>Supabase</span>
+          </div>
+          <h3>RecurStack</h3>
+          <p class="text-light">
+            Plataforma web diseñada para centralizar recursos, herramientas y guías esenciales para desarrolladores. Foco en la productividad y la curación de contenidos técnicos premium.
+          </p>
+          <div class="card-links">
+            <a target="_blank" href="https://recurstack.vercel.app/" class="apple-button-secondary font-pill">Demo</a>
+            <a target="_blank" href="https://github.com/mecottl/RecurStack" class="apple-button-secondary font-pill">Código</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card scroll-reveal delay-2">
+        <div class="card-image">
+          <img src="/TaskWare.jpeg" alt="TaskWare" />
+        </div>
+        <div class="card-content">
+          <div class="tech-pills">
+            <span>React</span>
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>Supabase</span>
+          </div>
+          <h3>Taskware</h3>
+          <p class="text-light">
+            Aplicación web colaborativa para la gestión integral de equipos y tareas. Incluye vistas de calendario inteligente, tableros y flujos interactivos para optimizar flujos de trabajo.
+          </p>
+          <div class="card-links">
+            <a target="_blank" href="https://task-ware-ashy.vercel.app/" class="apple-button-secondary font-pill">Demo</a>
+            <a target="_blank" href="https://github.com/M0I0-0/TaskWare" class="apple-button-secondary font-pill">Código</a>    
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card scroll-reveal delay-3">
+        <div class="card-image">
+          <img src="/Trazo.jpeg" alt="Trazo" />
+        </div>
+        <div class="card-content">
+          <div class="tech-pills">
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>SQLite</span>
+            <span>AI integration</span>
+          </div>
+          <h3>Trazo</h3>
+          <p class="text-light">
+            Aplicación que utiliza inteligencia artificial para optimizar y estructurar CVs profesionales de alto impacto, analizando perfiles y sugiriendo logros para destacar en el mercado.
+          </p>
+          <div class="card-links">
+            <a target="_blank" href="https://github.com/Eduard0PC/TrazoCV" class="apple-button-secondary font-pill">Código</a>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Colaboraciones Profesionales -->
+    <div class="section-header collaborative-header scroll-reveal">
+      <div class="section-tag">Maikron</div>
+      <h2>Colaboraciones Profesionales</h2>
+      <p class="section-desc">Desarrollo backend y soporte técnico en entornos de investigación científica y académica de alto rendimiento.</p>
+    </div>
+    
+    <div class="projects-grid">
+      
+      <div class="project-card scroll-reveal delay-1">
+        <div class="card-image">
+          <img src="/jaica.png" alt="JAICA Journal" />
+        </div>
+        <div class="card-content">
+          <div class="tech-pills">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>React</span>
+            <span>MySQL</span>
+          </div>
+          <h3>JAICA Journal</h3>
+          <p class="text-light">
+            Desarrollo y mantenimiento técnico de la plataforma de la revista científica JAICA (Journal of Artificial Intelligence and Computer Science). Optimización del portal de envíos y flujos de revisión por pares.
+          </p>
+          <div class="card-links">
+            <a target="_blank" href="https://jaica.maikron.org/" class="apple-button-secondary font-pill">Sitio Oficial</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card scroll-reveal delay-2">
+        <div class="card-image">
+          <img src="/icaimh.png" alt="ICAIMH 2026" />
+        </div>
+        <div class="card-content">
+          <div class="tech-pills">
+            <span>Laravel</span>
+            <span>PHP</span>
+            <span>Vite</span>
+            <span>React</span>
+          </div>
+          <h3>ICAIMH 2026</h3>
+          <p class="text-light">
+            Desarrollo de la web oficial de la conferencia internacional de Inteligencia Artificial en Medicina y Salud. Implementación del sistema de ponencias y control de registros dinámicos.
+          </p>
+          <div class="card-links">
+            <a target="_blank" href="https://2026.icaimh.org/" class="apple-button-secondary font-pill">Sitio Oficial</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .projects-section {
+    padding: 2rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .collaborative-header {
+    margin-top: 6rem;
+  }
+
+  .section-desc {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-top: 0.5rem;
+  }
+
+  /* Bento Grid Layout */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2rem;
+  }
+
+  .project-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    border-color: rgba(209, 168, 82, 0.3);
+  }
+
+  .card-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #0b0d08;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-card:hover .card-image img {
+    transform: scale(1.05);
+  }
+
+  .card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tech-pills span {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    background-color: rgba(209, 168, 82, 0.08);
+    border: 1px solid rgba(209, 168, 82, 0.15);
+    padding: 2px 8px;
+    border-radius: 980px;
+  }
+
+  .project-card h3 {
+    font-size: 1.35rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  .project-card p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .font-pill {
+    padding: 0.45rem 1.25rem;
+    font-size: 0.8rem;
+    border-radius: 980px;
+    font-weight: 600;
+    width: fit-content;
+  }
+
+  @media (max-width: 992px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

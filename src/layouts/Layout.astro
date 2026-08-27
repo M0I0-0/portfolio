@@ -5,85 +5,83 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  lang?: 'es' | 'en';
 }
 
-const { title } = Astro.props;
+const { title, lang = 'es' } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="generator" content={Astro.generator} />
-  <title>{title} | Portafolio</title>
+  <title>{title} | Moises Casanova</title>
 </head>
 <body>
-  <div class="main-container">
-    <Header />
+  <div class="app-layout">
+    <Header lang={lang} />
     <main class="content-wrapper">
-      <slot /> </main>
-    <Footer />
+      <slot />
+    </main>
+    <Footer lang={lang} />
   </div>
 
-  <div class="left-decorations">
-    <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="github-icon">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">...</svg>
-    </a>
-    <div class="dotted-line"></div>
-  </div>
+  <!-- Script global para animaciones de revelado al hacer scroll estilo Apple -->
+  <script>
+    function initScrollReveal() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '-5% 0px -10% 0px',
+        threshold: 0.05
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Anima una sola vez
+          }
+        });
+      }, observerOptions);
+
+      const revealElements = document.querySelectorAll('.scroll-reveal');
+      revealElements.forEach(el => observer.observe(el));
+    }
+
+    // Ejecutar en la carga inicial
+    initScrollReveal();
+
+    // Re-iniciar si hay navegación dinámica (en caso de transiciones de página de Astro en el futuro)
+    document.addEventListener('astro:after-swap', initScrollReveal);
+  </script>
 </body>
 </html>
 
 <style>
-  .main-container {
-    max-width: 1100px;
-    margin: 0 auto; /* Centra el contenido */
-    padding: 0 2rem; /* Espacio en los lados */
-    position: relative; /* Para posicionar elementos decorativos */
+  .app-layout {
     width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
   }
 
   .content-wrapper {
-    padding-top: 4rem; /* Espacio para que no choque con el header */
-    padding-bottom: 4rem;
-    min-height: calc(100vh - 150px); /* Asegura que el footer baje */
-  }
-
-  /* --- Elementos Decorativos --- */
-  /* Estos son los elementos fijos que se ven en tu diseño */
-  
-  .left-decorations {
-    position: fixed; /* Fijo en la pantalla */
-    left: 2rem; /* Ajusta esta distancia */
-    top: 0;
-    height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 6rem 2rem 4rem 2rem; /* Espacio superior amplio para navbar sticky */
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding-top: 150px; /* Misma altura del header en la página */
-    gap: 20px;
-  }
-  
-  .left-decorations .github-icon {
-    color: var(--text-dark);
-  }
-  
-  .left-decorations .dotted-line {
-    border-left: 2px dotted var(--border-color);
-    height: 100px; /* Ajusta la altura de la línea */
   }
 
-  /* Puedes añadir .right-decorations de forma similar */
-
-  /* Ocultar decoraciones en pantallas pequeñas */
-  @media (max-width: 1200px) {
-    .left-decorations {
-      display: none;
-    }
-    .main-container {
-      padding: 0 1rem;
+  @media (max-width: 768px) {
+    .content-wrapper {
+      padding: 5rem 1.5rem 3rem 1.5rem;
     }
   }
 </style>
